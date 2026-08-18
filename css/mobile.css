@@ -1,6 +1,6 @@
 /* ==========================================================================
    MARQUINHO NO BEAT — MOBILE FIRST BASE STYLES
-   Visible Travis-style Hero Montage + Expanded Crew Photo Grid
+   Horizontal Swipable Music Carousel & Tab Improvements for Mobile
    ========================================================================== */
 
 /* 1. CONTAINER & GENERAL LAYOUT */
@@ -140,7 +140,6 @@
   position: absolute;
   background-size: cover;
   background-position: center;
-  /* Aumentada visibilidade e contraste para as fotos do fundo aparecerem nitidamente estilo Travis */
   filter: grayscale(100%) contrast(150%) brightness(75%);
   opacity: 0.55;
   border-radius: 8px;
@@ -479,7 +478,6 @@
   color: var(--text-muted);
 }
 
-/* EXPANDED POLAROID GALLERY GRID */
 .polaroids-grid-expanded {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -527,7 +525,7 @@
 }
 
 /* ========================================== */
-/* 8. LIGHT GREEN SECTION — FULL-BLEED DOORWAY BACKDROP & STANDING FIGURE */
+/* 8. LIGHT GREEN SECTION — MUSIC SWIPE CAROUSEL & SCROLLABLE TABS */
 /* ========================================== */
 .music-section {
   position: relative;
@@ -536,47 +534,76 @@
   overflow: hidden;
 }
 
+/* Perfect Horizontal Scrollable Filter Tabs on Mobile */
 .music-tabs {
   display: flex;
-  gap: 0.5rem;
+  gap: 0.6rem;
   margin-bottom: 2rem;
   overflow-x: auto;
+  overflow-y: hidden;
   padding-bottom: 0.5rem;
+  padding-left: 0.2rem;
+  padding-right: 1.2rem;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.music-tabs::-webkit-scrollbar {
+  display: none;
 }
 
 .tab-btn {
   white-space: nowrap;
   flex-shrink: 0;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgba(255, 255, 255, 0.06);
   color: var(--text-muted);
   border: 1px solid var(--border-dark);
-  padding: 0.6rem 1.1rem;
+  padding: 0.65rem 1.25rem;
   font-family: var(--font-body);
   font-weight: 800;
   font-size: 0.75rem;
   cursor: pointer;
-  border-radius: 4px;
+  border-radius: 6px;
+  transition: var(--transition-smooth);
 }
 
 .tab-btn.active {
   background: #ffffff;
   color: #000000;
   border-color: #ffffff;
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.2);
 }
 
+/* SWIPABLE HORIZONTAL TRACK CAROUSEL ON MOBILE */
 .track-grid {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   gap: 1.25rem;
   position: relative;
   z-index: 5;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 1.5rem;
+  padding-left: 0.2rem;
+  padding-right: 1.5rem;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+}
+
+.track-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .track-card {
+  flex: 0 0 85vw;
+  max-width: 320px;
+  scroll-snap-align: center;
   background: var(--bg-card);
   border: 1px solid var(--border-dark);
-  border-radius: 8px;
-  padding: 1rem;
+  border-radius: 12px;
+  padding: 1.2rem;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
 }
 
 .vinyl-container {
@@ -590,7 +617,7 @@
   width: 85%;
   height: 85%;
   object-fit: cover;
-  border-radius: 4px;
+  border-radius: 8px;
   position: relative;
   z-index: 2;
 }
@@ -619,11 +646,11 @@
 
 .play-trigger-btn {
   position: absolute;
-  bottom: 20%;
+  bottom: 18%;
   left: 35%;
   transform: translate(-50%, 50%);
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   background: var(--yellow-accent);
   color: #000000;
   border: none;
@@ -631,17 +658,18 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1rem;
+  font-size: 1.2rem;
   cursor: pointer;
   z-index: 3;
+  box-shadow: 0 0 15px rgba(255, 204, 0, 0.5);
 }
 
 .track-tag {
   display: inline-block;
-  font-size: 0.6rem;
+  font-size: 0.65rem;
   font-weight: 900;
-  padding: 0.15rem 0.4rem;
-  border-radius: 2px;
+  padding: 0.2rem 0.5rem;
+  border-radius: 4px;
   margin-bottom: 0.4rem;
 }
 
@@ -650,13 +678,13 @@
 
 .track-title {
   font-family: var(--font-heading);
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   font-weight: 800;
-  margin-bottom: 0.1rem;
+  margin-bottom: 0.15rem;
 }
 
 .track-artist {
-  font-size: 0.8rem;
+  font-size: 0.85rem;
   color: var(--text-muted);
 }
 
