@@ -1,0 +1,143 @@
+/* ==========================================================================
+   MARQUINHO NO BEAT — DESIGN SYSTEM VARIABLES & RANSOM NOTE CHIPS
+   ========================================================================== */
+
+:root {
+  /* Color Palette */
+  --bg-dark: #070709;
+  --bg-card: #111115;
+  --bg-card-hover: #181820;
+  --red-accent: #ff1e42;
+  --yellow-accent: #ffcc00;
+  --text-main: #ffffff;
+  --text-muted: #a1a1aa;
+  --border-dark: #27272a;
+  
+  /* Typography */
+  --font-heading: 'Syne', sans-serif;
+  --font-anton: 'Anton', sans-serif;
+  --font-marker: 'Permanent Marker', cursive;
+  --font-body: 'Montserrat', sans-serif;
+  --font-code: 'Courier Prime', monospace;
+
+  /* Transitions */
+  --transition-smooth: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Black & White Filter Utility */
+.bw-filter {
+  filter: grayscale(100%) contrast(135%) brightness(105%);
+}
+
+/* Background Grain Overlay */
+.grain-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 999;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
+/* RANSOM NOTE CHIPS & TYPOGRAPHY */
+.ransom-title {
+  display: inline-block;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.chip {
+  display: inline-block;
+  padding: 0.15rem 0.5rem;
+  font-size: 2rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+  margin: 0.1rem;
+  box-shadow: 3px 3px 0px rgba(0, 0, 0, 0.9);
+  user-select: none;
+  transition: transform 0.2s ease;
+}
+
+.chip:hover {
+  transform: scale(1.1) rotate(0deg) !important;
+  z-index: 10;
+}
+
+/* Font Classes */
+.font-anton { font-family: var(--font-anton); }
+.font-syne { font-family: var(--font-heading); }
+.font-marker { font-family: var(--font-marker); }
+
+/* Color Modifiers */
+.bg-white { background-color: #ffffff; }
+.text-black { color: #000000; }
+
+.bg-black { background-color: #000000; }
+.text-white { color: #ffffff; }
+
+.bg-red { background-color: var(--red-accent); }
+.bg-yellow { background-color: var(--yellow-accent); }
+
+.border-white { border: 2px solid #ffffff; }
+
+/* Rotations for Collage Effect */
+.rot-n1 { transform: rotate(-3deg); }
+.rot-p1 { transform: rotate(3deg); }
+.rot-n2 { transform: rotate(-5deg); }
+.rot-p2 { transform: rotate(4deg); }
+.rot-n3 { transform: rotate(-2deg); }
+.rot-p3 { transform: rotate(6deg); }
+
+.handwritten-note {
+  display: block;
+  font-family: var(--font-marker);
+  color: var(--yellow-accent);
+  font-size: 1.05rem;
+  letter-spacing: 1.5px;
+  margin-top: 0.4rem;
+  text-transform: uppercase;
+}
+
+/* Ripped Paper Dividers */
+.ripped-divider {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  z-index: 5;
+}
+
+.divider-top { top: 0; transform: rotate(180deg); }
+.divider-bottom { bottom: 0; }
+
+.ripped-divider svg {
+  position: relative;
+  display: block;
+  width: calc(100% + 1.3px);
+  height: 50px;
+}

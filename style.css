@@ -1,0 +1,11 @@
+/* ==========================================================================
+   MARQUINHO NO BEAT — MAIN STYLESHEET ENTRY POINT
+   Modular Architecture:
+   1. variables.css — Design Tokens, Ransom Chips & Icons
+   2. mobile.css    — Mobile First Base Styles (Mobile UI & Layouts)
+   3. desktop.css   — Desktop Overrides & Parallax Depth (min-width: 992px)
+   ========================================================================== */
+
+@import url('css/variables.css');
+@import url('css/mobile.css');
+@import url('css/desktop.css');

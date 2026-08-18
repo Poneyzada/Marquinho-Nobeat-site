@@ -1,0 +1,337 @@
+/* ==========================================================================
+   MARQUINHO NO BEAT — DESKTOP OVERRIDES & ENHANCEMENTS
+   Visible Travis-style Hero Montage + Expanded Crew Photo Grid (screens >= 992px)
+   ========================================================================== */
+
+@media (min-width: 992px) {
+
+  /* 1. TYPOGRAPHY & CHIPS (DESKTOP) */
+  .chip {
+    padding: 0.2rem 0.65rem;
+    font-size: 2.8rem;
+    margin: 0.15rem;
+    box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.9);
+  }
+
+  .handwritten-note {
+    font-size: 1.25rem;
+    letter-spacing: 2px;
+  }
+
+  .container {
+    max-width: 1200px;
+    padding: 0 2rem;
+  }
+
+  /* 2. NAVBAR (DESKTOP) */
+  .navbar { padding: 1rem 0; }
+  .nav-container { padding: 0 2rem; }
+  .logo-chip { font-size: 1.25rem; }
+  .logo-text { font-size: 1.15rem; }
+
+  .nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2.2rem;
+  }
+
+  .nav-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    transition: var(--transition-smooth);
+  }
+
+  .nav-links a:hover { color: var(--yellow-accent); }
+
+  /* ========================================== */
+  /* 3. HERO SECTION — VISIBLE TRAVIS MONTAGE   */
+  /* ========================================== */
+  .hero-section {
+    padding-top: 7rem;
+    padding-bottom: 5.5rem;
+  }
+
+  /* Aumentado tamanho, brilho e opacidade das fotos de fundo estilo Travis Scott */
+  .bg-item-1 { width: 380px; height: 440px; top: 10%; left: 3%; opacity: 0.55; }
+  .bg-item-2 { width: 400px; height: 460px; top: 6%; right: 3%; opacity: 0.55; }
+  .bg-item-3 { width: 420px; height: 280px; bottom: 12%; left: 26%; opacity: 0.50; }
+
+  .hero-feathered-portrait {
+    max-width: 380px;
+  }
+
+  .hero-title-overlap {
+    margin-top: -3.5rem;
+  }
+
+  .hero-subtitle {
+    font-size: 1.2rem;
+    max-width: 680px;
+    margin-bottom: 2.5rem;
+  }
+
+  .hero-ctas {
+    flex-direction: row;
+    justify-content: center;
+    gap: 1.25rem;
+  }
+
+  .btn-lg {
+    width: auto;
+    padding: 1.1rem 2.2rem;
+    font-size: 1.05rem;
+  }
+
+  /* ========================================== */
+  /* 4. RED SECTION — CORTE DO ÓCULOS OFICIAL (corte-oculos.webp) */
+  /* ========================================== */
+  .eyes-banner-strip {
+    height: 280px;
+  }
+
+  .eyes-banner-bg {
+    background-image: url('assets/corte-oculos.webp');
+    background-size: cover;
+    background-position: center center;
+  }
+
+  /* ========================================== */
+  /* 5. BLUE SECTION 1 — BIOGRAPHY              */
+  /* ========================================== */
+  .bio-section {
+    padding: 6rem 0;
+  }
+
+  .bio-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 4.5rem;
+    align-items: center;
+  }
+
+  .bio-visual-cutout {
+    max-width: 380px;
+  }
+
+  .bio-cutout-img {
+    height: auto;
+  }
+
+  .bio-heading { font-size: 2.2rem; }
+  .bio-text { font-size: 1.05rem; }
+
+  .bio-highlights {
+    flex-direction: row;
+    gap: 1.25rem;
+  }
+
+  .highlight-item { flex: 1; }
+
+  /* ========================================== */
+  /* 6. BLUE SECTION 2 — CREW & EXPANDED POLAROID GALLERY */
+  /* ========================================== */
+  .crew-section {
+    padding: 6rem 0;
+  }
+
+  .crew-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .crew-visual {
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .show-video-featured-card {
+    max-width: 480px;
+  }
+
+  .polaroids-grid-expanded {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.2rem;
+    width: 100%;
+  }
+
+  .polaroid-compact {
+    max-width: 180px;
+    padding: 10px 10px 30px 10px;
+  }
+
+  .polaroid-img-compact {
+    height: 150px;
+  }
+
+  .show-cta-box {
+    flex-direction: row;
+    gap: 1rem;
+  }
+
+  /* ========================================== */
+  /* 7. LIGHT GREEN SECTION — FULL-BLEED DOORWAY BACKDROP & STANDING FIGURE */
+  /* ========================================== */
+  .music-section {
+    padding: 6rem 0 0 0;
+  }
+
+  .music-tabs {
+    justify-content: center;
+    gap: 1rem;
+    overflow: visible;
+  }
+
+  .tab-btn {
+    font-size: 0.85rem;
+    padding: 0.75rem 1.6rem;
+  }
+
+  .track-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+  }
+
+  .track-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+  }
+
+  .track-card:hover .vinyl-disc {
+    transform: translateX(35px) rotate(180deg);
+  }
+
+  .play-trigger-btn {
+    opacity: 0;
+    transition: var(--transition-smooth);
+  }
+
+  .track-card:hover .play-trigger-btn {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+
+  .play-trigger-btn:hover {
+    scale: 1.15;
+    background: #ffffff;
+  }
+
+  /* FULL-BLEED ILLUMINATED DOORWAY BACKDROP (DESKTOP) */
+  .music-bottom-fold {
+    min-height: 480px;
+    margin-top: 3rem;
+    background: radial-gradient(ellipse 75% 70% at 50% 55%, #ececec 0%, #a2a2a8 30%, #3a3a42 60%, #050507 88%);
+  }
+
+  .standing-figure-img {
+    max-width: 380px;
+  }
+
+  /* Audio Player Bar Desktop Scrubber */
+  .audio-player-bar {
+    padding: 0.8rem 2rem;
+  }
+
+  .player-track-meta { max-width: 300px; }
+  .player-track-meta h4 { font-size: 1rem; max-width: 240px; }
+  .player-track-meta p { font-size: 0.85rem; max-width: 240px; }
+  .now-playing-disc { width: 40px; height: 40px; }
+  
+  .player-btn { width: 42px; height: 42px; font-size: 1.1rem; }
+  .player-btn-sub { width: 34px; height: 34px; font-size: 0.9rem; }
+
+  .player-progress-wrap {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin: 0 1rem;
+    font-family: var(--font-code);
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .progress-bar-bg {
+    width: 220px;
+    height: 6px;
+    background: var(--border-dark);
+    border-radius: 3px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .progress-bar-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--yellow-accent);
+    border-radius: 3px;
+    transition: width 0.1s linear;
+  }
+
+  /* 8. VIDEOS SECTION (DESKTOP) */
+  .videos-section {
+    padding: 6rem 0;
+  }
+
+  .video-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+  }
+
+  .video-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--red-accent);
+  }
+
+  .video-card:hover .yt-icon {
+    transform: scale(1.2);
+    color: #ff0000;
+  }
+
+  /* 9. CTA BANNER (DESKTOP) */
+  .cta-banner {
+    padding: 5.5rem 0;
+  }
+
+  .banner-title { font-size: 2.8rem; }
+  .banner-desc { font-size: 1.15rem; max-width: 620px; }
+
+  /* 10. FOOTER & MODALS (DESKTOP) */
+  .footer-content {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+
+  .modal-card { max-width: 550px; padding: 2.5rem; }
+  .video-modal-card { max-width: 800px; padding: 1.5rem; }
+
+  .icp-options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .icp-opt-btn {
+    flex-direction: column;
+    text-align: center;
+    padding: 1.25rem;
+  }
+
+  .icp-opt-btn i { margin-bottom: 0.5rem; }
+
+  .stream-links-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+}
